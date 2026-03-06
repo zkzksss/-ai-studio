@@ -4,9 +4,10 @@ import { translations } from '../translations';
 
 interface LoginProps {
   onLogin: () => void;
+  onOpenMarkdownStudio: () => void;
 }
 
-export const Login: React.FC<LoginProps> = ({ onLogin }) => {
+export const Login: React.FC<LoginProps> = ({ onLogin, onOpenMarkdownStudio }) => {
   const { language } = useContext(GameContext);
   const t = translations[language];
   const [loading, setLoading] = useState(false);
@@ -94,6 +95,14 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                     <span className="tracking-widest text-lg">{t.login_btn}</span>
                 )}
                  <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+            </button>
+
+            <button
+                type="button"
+                onClick={onOpenMarkdownStudio}
+                className="w-full border border-gold/30 text-gold-light hover:bg-gold/10 font-bold py-3 rounded-xl transition-all"
+            >
+                先打开 Markdown UI 生成页
             </button>
          </form>
 
