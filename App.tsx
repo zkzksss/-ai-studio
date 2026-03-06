@@ -5,6 +5,7 @@ import { Temple } from './screens/Temple';
 import { Sutras } from './screens/Sutras';
 import { Rebirth } from './screens/Rebirth';
 import { Login } from './screens/Login';
+import { MarkdownStudio } from './screens/MarkdownStudio';
 import { AppTab, GameContextType, Language } from './types';
 import { translations } from './translations';
 
@@ -24,6 +25,7 @@ export const GameContext = createContext<GameContextType>({
 
 const App: React.FC = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isMarkdownStudioOpen, setIsMarkdownStudioOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<AppTab>(AppTab.MainHall);
   const [language, setLanguage] = useState<Language>('zh');
   const [merit, setMerit] = useState<number>(10432);
@@ -73,9 +75,20 @@ const App: React.FC = () => {
   }), [merit, lifetimeMerit, karma, multiplier, level, activeTab, language]);
 
   if (!isLoggedIn) {
+    if (isMarkdownStudioOpen) {
+      return (
+        <GameContext.Provider value={contextValue}>
+          <MarkdownStudio onBack={() => setIsMarkdownStudioOpen(false)} />
+        </GameContext.Provider>
+      );
+    }
+
     return (
       <GameContext.Provider value={contextValue}>
-        <Login onLogin={() => setIsLoggedIn(true)} />
+        <Login
+          onLogin={() => setIsLoggedIn(true)}
+          onOpenMarkdownStudio={() => setIsMarkdownStudioOpen(true)}
+        />
       </GameContext.Provider>
     );
   }
